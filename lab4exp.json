@@ -1,0 +1,61 @@
+{
+  "descriptor_type": "simulation",
+  "architecture": "golden_cove",
+  "experiment": "lab4exp",
+  "workload_manager": "manual",
+  "root_dir": "/home/michael-xu",
+  "application_dir": "/home/michael-xu/applications",
+  "scarab_path": "/home/michael-xu/cse220/scarab",
+  "scarab_build": "opt",
+  "traces_dir": "/home/michael-xu/traces",
+  "top_simpoint": true,
+  "simulations": [
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": null,
+      "cluster_id": null,
+      "warmup": 50000000,
+      "simulation_type": "memtrace"
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_fp_v2",
+      "workload": null,
+      "cluster_id": null,
+      "warmup": 50000000,
+      "simulation_type": "memtrace"
+    }
+  ],
+  "configurations": {
+    "baseline": {
+      "params": "--inst_limit 60000000",
+      "binary": "scarab_head",
+      "slurm_options": "",
+      "memory_overhead_mb": 256
+    },
+    "dcache_to_dcache": {
+      "params": "--inst_limit 60000000 --pref_num_dcache_prefetchers 1 --pref_dcache_prefetchers TYPE_STRIDE,DEST_DCACHE --pref_stride_degree 2 --pref_stride_multi_degree 1 --pref_stride_distance 8",
+      "binary": "scarab_head",
+      "slurm_options": "",
+      "memory_overhead_mb": 256
+    }
+  },
+  "collect_stats": {
+    "configs": null
+  },
+  "visualize": {
+    "baseline": "baseline",
+    "configs": [
+      "baseline",
+      "dcache_to_dcache"
+    ],
+    "counters": [
+      "IPC"
+    ]
+  },
+  "mem": {
+    "collection_baseline": "baseline",
+    "fallback_mb": 16384
+  }
+}
